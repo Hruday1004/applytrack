@@ -60,7 +60,8 @@ npm test      # first run downloads a MongoDB binary for mongodb-memory-server (
 
 ## Screenshots
 <!-- Add 2-3 screenshots in docs/ and link them here -->
-![Main view](docs/screenshot-main.png)
+<img width="1906" height="980" alt="image" src="https://github.com/user-attachments/assets/6494fdf0-0e86-4d53-8b53-4e4691264d2e" />
+
 
 ## Known limitations
 - No authentication; all data is shared (single-user demo)
