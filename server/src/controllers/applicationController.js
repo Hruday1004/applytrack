@@ -2,7 +2,7 @@ const Application = require('../models/Application');
 const { STATUSES } = Application;
 const { ApiError } = require('../middleware/errorHandler');
 
-const FIELDS = ['company', 'role', 'status', 'location', 'jobUrl', 'appliedDate', 'notes'];
+const FIELDS = ['company', 'role', 'status', 'priority', 'location', 'jobUrl', 'appliedDate', 'notes'];
 const pick = (body) => Object.fromEntries(FIELDS.filter((f) => body[f] !== undefined).map((f) => [f, body[f]]));
 const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 

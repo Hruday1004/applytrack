@@ -7,6 +7,7 @@ const applicationSchema = new mongoose.Schema(
     company: { type: String, required: [true, 'Company is required'], trim: true, maxlength: [100, 'Company must be at most 100 characters'] },
     role: { type: String, required: [true, 'Role is required'], trim: true, maxlength: [100, 'Role must be at most 100 characters'] },
     status: { type: String, enum: { values: STATUSES, message: 'Status must be one of: ' + STATUSES.join(', ') }, default: 'Applied' },
+    priority: { type: String, enum: ['Low', 'Medium', 'High'], default: 'Medium' },
     location: { type: String, trim: true, maxlength: 100, default: '' },
     jobUrl: {
       type: String,
