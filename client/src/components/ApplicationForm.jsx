@@ -1,7 +1,16 @@
 import { useEffect, useState } from 'react';
 import { STATUSES } from '../api.js';
 
-const empty = { company: '', role: '', status: 'Applied', location: '', jobUrl: '', appliedDate: '', notes: '' };
+const empty = {
+  company: '',
+  role: '',
+  status: 'Applied',
+  priority: 'Medium',
+  location: '',
+  jobUrl: '',
+  appliedDate: '',
+  notes: ''
+};
 const toInputDate = (d) => (d ? new Date(d).toISOString().slice(0, 10) : '');
 
 export default function ApplicationForm({ editing, onSubmit, onCancel }) {
@@ -42,6 +51,11 @@ export default function ApplicationForm({ editing, onSubmit, onCancel }) {
         <label>Status
           <select value={form.status} onChange={set('status')}>
             {STATUSES.map((s) => <option key={s}>{s}</option>)}
+          </select>
+        </label>
+        <label>Priority
+          <select value={form.priority} onChange={set('priority')}>
+            {['Low', 'Medium', 'High'].map(p => <option key={p}>{p}</option>)}
           </select>
         </label>
         <label>Applied on<input type="date" value={form.appliedDate} onChange={set('appliedDate')} /></label>

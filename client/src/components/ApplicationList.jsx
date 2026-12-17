@@ -12,6 +12,7 @@ export default function ApplicationList({ items, onStatus, onEdit, onDelete }) {
               {[a.location, new Date(a.appliedDate).toLocaleDateString()].filter(Boolean).join(' · ')}
               {a.jobUrl && <> · <a href={a.jobUrl} target="_blank" rel="noreferrer">Posting</a></>}
             </p>
+            <span className="priority-badge">{a.priority}</span>
             {a.notes && <p>{a.notes}</p>}
           </div>
           <div className="actions">
