@@ -65,17 +65,36 @@ npm test      # first run downloads a MongoDB binary for mongodb-memory-server (
 
 ## Known limitations
 - No authentication; all data is shared (single-user demo)
-- No pagination (list returns all matching documents)
-- No frontend tests; only the API is automated-tested
+- No pagination (the list returns all matching documents)
+- No frontend tests; only the API is covered by automated tests (18 tests)
 - Dates are displayed in the browser's local time zone
+- The "Applied on" date input overflows the Add application form card on some widths
+- The priority is shown as plain text; the `priority-badge` class has no colours yet
 
 ## AI development experience – Code0
-<!-- FILL THIS IN HONESTLY after using Code0 yourself. Keep each entry in this format: -->
 
-**Tasks where I used Code0** (3–5):
+I used the Code0 VS Code extension (OpenRouter free model) on the indexed applytrack repository. First I asked it to explain existing code. Then I asked it to make changes from written plans that I read and approved before it touched any file. I checked every result myself by reading the code, running the tests and trying the app in the browser. Code0's plans, task notes and commits are in the `.code0` folder and the git history.
 
-1. **<task, e.g. "Add search/filter to list endpoint">** – Prompt/what I asked: … How it helped: … What I verified myself: … Outcome: …
-2. **<task>** – …
-3. **<task>** – …
+### Tasks where I used Code0
 
-**Overall reflection:** what Code0 was good at, where I had to correct it, what I would do differently.
+**1. Understanding the API controller**
+- **Prompt:** "Explain how server/src/controllers/applicationController.js works"
+- **How it helped:** It summarised the six handlers (list, stats, get, create, update, remove), the field whitelist, the regex-escaping helper for search, and the async wrapper.
+- **What I verified:** I compared the answer with the file. One detail was wrong: it said `wrap` turns errors into an `ApiError`. In the code, `wrap` only forwards rejected promises to Express with `.catch(next)`, and the error middleware builds the response.
+- **Outcome:** I understand the request flow: route, controller, then error middleware.
+
+**2. Adding an optional `priority` field (Low / Medium / High)**
+- **Prompt:** "Add an optional priority field (Low, Medium, High) to the Application model, the add/edit form, and the list."
+- **How it helped:** It wrote a plan (model enum with default Medium, controller whitelist, form dropdown, list display) that I approved. Then it edited four files on its own branch and ran `npm test`.
+- **What I verified:** All 11 existing tests passed. In the browser I added an application with priority High and it was saved and shown, then edited it to Low and it updated.
+- **Problems I found:** Code0 first looked for a file at a wrong path and then recovered. It did not add a test for `priority` (fixed in task 3). The priority shows as plain text and the date input overflows the form (see Known limitations).
+- **Outcome:** The feature works end to end.
+
+**3. Writing automated tests for `priority`**
+- **Prompt:** "Add automated tests for the new priority field in server/tests/applications.test.js: default Medium, accepts Low/Medium/High, rejects an invalid value with 400, and can be updated with PUT."
+- **How it helped:** It added 7 tests (default, create with Low and High, invalid value on create, update via PUT, invalid value on update, partial update keeps the priority) and ran the suite.
+- **What I verified:** Code0 first tried to write the file in a different repository (secure-login-system). I caught this in its permission pop-up and cancelled with a reason, so it re-planned for applytrack. I then ran `npm test` myself: 18 passed, 0 failed (11 original + 7 new).
+- **Outcome:** The priority behaviour is covered by automated API tests.
+
+**4. UI fixes (attempted)**
+- I asked Code0 to fix the date input overflow and style the priority as a coloured badge. It hit the free model's daily request limit before finishing, so I discarded its partial edits. These two items are listed under Known limitations.
