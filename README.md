@@ -89,12 +89,20 @@ I used the Code0 VS Code extension (OpenRouter free model) on the indexed applyt
 - **What I verified:** All 11 existing tests passed. In the browser I added an application with priority High and it was saved and shown, then edited it to Low and it updated.
 - **Problems I found:** Code0 first looked for a file at a wrong path and then recovered. It did not add a test for `priority` (fixed in task 3). The priority shows as plain text and the date input overflows the form (see Known limitations).
 - **Outcome:** The feature works end to end.
+<img width="1490" height="1075" alt="image" src="https://github.com/user-attachments/assets/32f6f36c-c366-4b2f-aea7-5b55cb810d92" />
+<img width="1688" height="864" alt="image" src="https://github.com/user-attachments/assets/b2351fba-2619-4396-8f1e-419d5fae75f6" />
+<img width="1887" height="926" alt="image" src="https://github.com/user-attachments/assets/ea0e969f-4a0f-4849-92a8-679015625df3" />
+<img width="1866" height="952" alt="image" src="https://github.com/user-attachments/assets/158015c8-42ce-41a3-8bdf-cc52312edb40" />
+
+
+
 
 **3. Writing automated tests for `priority`**
 - **Prompt:** "Add automated tests for the new priority field in server/tests/applications.test.js: default Medium, accepts Low/Medium/High, rejects an invalid value with 400, and can be updated with PUT."
 - **How it helped:** It added 7 tests (default, create with Low and High, invalid value on create, update via PUT, invalid value on update, partial update keeps the priority) and ran the suite.
 - **What I verified:** Code0 first tried to write the file in a different repository (secure-login-system). I caught this in its permission pop-up and cancelled with a reason, so it re-planned for applytrack. I then ran `npm test` myself: 18 passed, 0 failed (11 original + 7 new).
 - **Outcome:** The priority behaviour is covered by automated API tests.
+- 
 
 **4. UI fixes (attempted)**
 - I asked Code0 to fix the date input overflow and style the priority as a coloured badge. It hit the free model's daily request limit before finishing, so I discarded its partial edits. These two items are listed under Known limitations.
