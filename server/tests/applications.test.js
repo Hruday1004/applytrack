@@ -39,6 +39,52 @@ describe('POST /api/applications', () => {
     const res = await request(app).post('/api/applications').set('Content-Type', 'application/json').send('{bad');
     expect(res.status).toBe(400);
   });
+  it('creates an application with Low priority', async () => {
+    const res = await request(app).post('/api/applications').send({ ...valid, priority: 'Low' });
+    expect(res.status).toBe(201);
+    expect(res.body.priority).toBe('Low');
+  });
+
+  it('creates an application with High priority', async () => {
+    const res = await request(app).post('/api/applications').send({ ...valid, priority: 'High' });
+    expect(res.status).toBe(201);
+    expect(res.body.priority).toBe('High');
+  });
+
+  it('defaults to Medium when priority is not provided', async () => {
+    const res = await request(app).post('/api/applications').send(valid);
+    expect(res.status).toBe(201);
+    expect(res.body.priority).toBe('Medium');
+  });
+
+  it('rejects invalid priority value', async () => {
+    const res = await request(app).post('/api/applications').send({ ...valid, priority: 'Invalid' });
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe('Validation failed');
+    expect(res.body.details.priority).toBeDefined();
+  });
+
+  it('updates an application with valid priority', async () => {
+    const { body: created } = await request(app).post('/api/applications').send({ ...valid, priority: 'Low' });
+    const res = await request(app).put(`/api/applications/${created._id}`).send({ priority: 'High' });
+    expect(res.status).toBe(200);
+    expect(res.body.priority).toBe('High');
+  });
+
+  it('rejects invalid priority on update', async () => {
+    const { body: created } = await request(app).post('/api/applications').send({ ...valid, priority: 'Low' });
+    const res = await request(app).put(`/api/applications/${created._id}`).send({ priority: 'Invalid' });
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe('Validation failed');
+    expect(res.body.details.priority).toBeDefined();
+  });
+
+  it('keeps existing priority when not sent in update', async () => {
+    const { body: created } = await request(app).post('/api/applications').send({ ...valid, priority: 'Medium' });
+    const res = await request(app).put(`/api/applications/${created._id}`).send({ company: 'Updated' });
+    expect(res.status).toBe(200);
+    expect(res.body.priority).toBe('Medium');
+  });
 });
 
 describe('GET /api/applications', () => {
