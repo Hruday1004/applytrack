@@ -1,5 +1,18 @@
-# ApplyTrack – Job Application Tracker (MERN)
+<div align="center">
 
+<img src="docs/images/hero-banner.svg" alt="ApplyTrack — MERN Job Application Tracker" width="100%" />
+
+<br/><br/>
+
+![React](https://img.shields.io/badge/React%2018-0F172A?style=for-the-badge&logo=react&logoColor=38BDF8)
+![Express](https://img.shields.io/badge/Express.js-0F172A?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-0F172A?style=for-the-badge&logo=mongodb&logoColor=4ADE80)
+![Vite](https://img.shields.io/badge/Vite-0F172A?style=for-the-badge&logo=vite&logoColor=A855F7)
+![Jest](https://img.shields.io/badge/18%20API%20Tests-0F172A?style=for-the-badge&logo=jest&logoColor=F87171)
+
+</div>
+
+---
 A small full-stack app to track job applications: add them, move them through a pipeline
 (Wishlist → Applied → Interview → Offer / Rejected), search, filter and see counts per stage.
 
@@ -18,6 +31,9 @@ where each one stands. ApplyTrack keeps them in one place with a status pipeline
 MongoDB + Mongoose · Express.js · React 18 (Vite) · Node.js · Jest/Supertest
 
 ## Architecture
+
+<img src="docs/images/architecture.svg" alt="ApplyTrack MERN Architecture" width="100%" />
+
 ```
 client/ (React + Vite)           server/ (Express)
   src/App.jsx  state + data flow    src/app.js           middleware + routes
